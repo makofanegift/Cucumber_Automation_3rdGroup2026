@@ -16,6 +16,7 @@ public class BasePage {
 
     protected final WebDriverWait wait;
 
+
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -23,23 +24,21 @@ public class BasePage {
     }
 
     protected void click(WebElement element){
+
         wait.until(elementToBeClickable(element)).click();
     }
 
     protected void enterText (WebElement element, String text){
         WebElement visibleElement = wait.until(visibilityOf(element));
         visibleElement.clear();
-        visibleElement.sendKeys();
+        visibleElement.sendKeys(text);
     }
 
     protected void verifyWebElelementIsDisplayed(WebElement element){
-        wait.until(visibilityOf(element));
+        WebElement verifyElementIsDisplsyed = wait.until(visibilityOf(element));
+        verifyElementIsDisplsyed.isDisplayed();
+
     }
 
-    protected void waitVisibilityOf(WebElement element){
-        new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(element));
-    }
-
-    //new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(verifySuccessfulLoginXpath));
 
 }

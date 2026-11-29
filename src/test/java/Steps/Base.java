@@ -10,11 +10,18 @@ import org.openqa.selenium.support.PageFactory;
 
 public class Base {
 
-    BrowserFactory browserFactory = new BrowserFactory();
-    final WebDriver driver = browserFactory.startBrowser("chrome", "https://ndosisimplifiedautomation.vercel.app/");
+    final WebDriver driver;
 
-    HomePage homePage = PageFactory.initElements(driver, HomePage.class);
-    LoginPage loginPage = PageFactory.initElements(driver, LoginPage.class);
-    DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+    final HomePage homePage;
+    final LoginPage loginPage;
+    final DashboardPage dashboardPage;
+
+    public Base(){
+        driver = Hooks.getDriver();
+        homePage = PageFactory.initElements(driver, HomePage.class);
+        loginPage = PageFactory.initElements(driver, LoginPage.class);
+        dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+
+    }
 
 }

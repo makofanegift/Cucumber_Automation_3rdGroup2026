@@ -15,7 +15,6 @@ public class HomePage extends BasePage {
 
     }
     public void verifyHomePageIsDisplayed(){
-        waitVisibilityOf(loginButtonByxpath);
         verifyWebElelementIsDisplayed(loginButtonByxpath);
 
     }

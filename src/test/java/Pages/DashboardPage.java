@@ -21,8 +21,8 @@ public class DashboardPage  extends  BasePage{
     }
 
     public void verifyUserLoggedInSuccessfully(){
-        waitVisibilityOf(verifySuccessfulLoginXpath);
         verifyWebElelementIsDisplayed(verifySuccessfulLoginXpath);
+
     }
 
 }
