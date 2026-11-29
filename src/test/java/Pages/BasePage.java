@@ -32,4 +32,14 @@ public class BasePage {
         visibleElement.sendKeys();
     }
 
+    protected void verifyWebElelementIsDisplayed(WebElement element){
+        wait.until(visibilityOf(element));
+    }
+
+    protected void waitVisibilityOf(WebElement element){
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(element));
+    }
+
+    //new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(verifySuccessfulLoginXpath));
+
 }
