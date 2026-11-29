@@ -11,7 +11,7 @@ import java.time.Duration;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
 
-public class LoginPage extends BasePage{
+public class LoginPage extends BasePage {
 
     @FindBy(id = "login-email")
     WebElement usernameLocatorById;
@@ -23,21 +23,21 @@ public class LoginPage extends BasePage{
     WebElement loginSubmitButtonById;
 
 
-    public LoginPage (WebDriver driver){
+    public LoginPage(WebDriver driver) {
         super(driver);
 
     }
 
-    public void enterUsername(String username){
+    public void enterUsername(String username) {
         enterText(usernameLocatorById, username);
     }
 
-    public void enterPassword(String password){
+    public void enterPassword(String password) {
         enterText(passwordLocatorById, password);
 
     }
 
-    public void clickLoginSubmitButton(){
+    public void clickLoginSubmitButton() {
         click(loginSubmitButtonById);
     }
 
